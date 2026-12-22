@@ -20,6 +20,7 @@ clearSearch();await new Promise(r=>setTimeout(r,400));log("board");volume.value=
 await play(tracks[0])
 log('audio '+source?.buffer.duration+' '+$('#toast').textContent)
 await leave()
+await ask((await numbered())[0]);log("remember "+project.name);await store("audio","delete","key-"+project.id);await leave()
 const records=await store('projects','getAll');await ask((await store('projects','getAll')).find(p=>p.time===Math.max(...records.map(x=>x.time))))
 $('#pin').value='111112';$('#submit').click()
 await wait(()=>$('#error').textContent)
@@ -33,6 +34,34 @@ for(const [i,a] of [[4,32036],[16,16],[20,1],[22,1],[24,8000],[28,16000],[32,2],
 const dt=new DataTransfer();dt.items.add(new File([raw],'sample.wav',{type:'audio/wav'}))
 $('#files').files=dt.files;await $('#files').onchange({target:$('#files')})
 await play(tracks[1]);log('local '+source?.buffer.duration)
-log('done')
-})().catch(e=>log(e.stack+' '+document.body.innerText.slice(-220)))
+openBulk("Daft Punk — Within\nThe Weeknd — Blinding Lights\nDaft Punk — Within")
+await runBatch();log(summary.textContent);bulk.close()
+const catalog=[]
+for(const artist of ['Daft Punk','The Weeknd','Adele','Imagine Dragons','Coldplay']){
+ const res=await api('search?limit=25&q='+encodeURIComponent(artist))
+ catalog.push(...res.data.map(t=>t.artist.name+' — '+t.title))
+}
+openBulk([...new Set(catalog)].slice(0,55).join('\n'));log('batch '+lines.value.split('\n').length)
+await runBatch();log(summary.textContent);log(lines.value.slice(0,150));bulk.close()
+await leave()
+await link(hex(random(16)),'create')
+log($('#syncStatus').textContent)
+if(code()){
+  const pulled=await pull(code());log('cloud '+pulled.rows.length+' '+pulled.rows[0].name)
+  log('audio remote '+(await remote(code(),'/'+pulled.rows[0].audio[0])).status)
+  const first=db,secret=code(),p=pulled.rows[0]
+  const other=indexedDB.open('SecondTest',1)
+  other.onupgradeneeded=()=>['projects','audio'].forEach(n=>other.result.createObjectStore(n))
+  db=await new Promise(r=>other.onsuccess=()=>r(other.result))
+  await sync(secret,'join')
+  await ask((await numbered())[0]);$('#pin').value='85941523';$('#submit').click();await wait(()=>project)
+  log('second client '+tracks.length+' '+tracks[0].rank)
+  await play(tracks[1]);log('remote WAV '+source?.buffer.duration)
+  const movedId=tracks[0].id;move(tracks[0],'B');await leave();clearTimeout(syncTimer);await sync()
+  log($('#syncStatus').textContent)
+  db=first;localStorage.setItem('base-'+secret.slice(0,8)+'-'+p.id,p.revision);await sync()
+  await ask((await numbered())[0]);const rank=tracks.find(t=>t.id===movedId).rank;log('first client '+rank);if(rank!=='B')throw Error('Return sync failed')
 
+}
+log('done')
+})().catch(e=>log(e.stack))

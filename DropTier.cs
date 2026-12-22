@@ -18,14 +18,18 @@ class Launcher {
     }
     [STAThread] static void Main(){
         bool owner;
+        #if TEST
+        using(var mutex=new System.Threading.Mutex(true,"Local\\DropTierTest",out owner)){
+#else
         using(var mutex=new System.Threading.Mutex(true,"Local\\DropTier1",out owner)){
+#endif
             if(!owner){MessageBox.Show("DropTier уже открыт.");return;}
             SetProcessDPIAware();
             Application.EnableVisualStyles();
             try{
                 string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DropTier");
 #if TEST
-                root=Path.GetFullPath("testdata");
+                root=Path.GetFullPath("testdata/"+Guid.NewGuid().ToString());
 #endif
                 Directory.CreateDirectory(root);
                 string loader=Path.Combine(root,"WebView2Loader.dll");
@@ -100,5 +104,3 @@ class Player:Form{
         finally{if(!IsDisposed)def.Complete();}
     }
 }
-
-
