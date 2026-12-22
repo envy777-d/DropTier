@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'">
+<title>DropTier</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><button id="menu" aria-label="Проекты" title="Проекты"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22" stroke="currentColor" stroke-width="2"/></svg></button>
+<strong><i class="mark"></i>DropTier</strong><div class="space"></div>
+<div id="actions" hidden><small id="status"></small><button id="save">Сохранить</button><button id="exit" class="light">Выйти</button></div></header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="art"><div class="disc"></div><div class="sleeve"><div class="waves"></div><b>DT<span>✳</span></b><small>STEREO &nbsp; / &nbsp; 01</small></div></div>
+<div class="copy"><label>МУЗЫКАЛЬНЫЙ ТИР-ЛИСТ</label>
+<h1>Твои треки.<br>Твой <em>рейтинг.</em></h1>
+<button class="primary new">＋ &nbsp; Создать проект</button></div></div>
+<h2>Мои проекты <small id="total"></small></h2><div id="projects"></div>
+</section>
+<section id="editor" hidden>
+<div class="line"><h2 id="heading"></h2><small id="count"></small><div class="space"></div><button id="upload">↑ &nbsp; С компьютера</button><input id="files" type="file" multiple accept="audio/*" hidden></div>
+<div class="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" placeholder="Найти песню или исполнителя в Deezer" maxlength="140" autocomplete="off"><button id="clear" title="Очистить поиск">×</button><div id="results" hidden></div></div>
+<div id="board"></div>
+</section></main>
+<div id="shade" hidden></div><aside hidden><div class="line"><h2>Проекты</h2><button id="dismiss">×</button></div><button class="primary new">＋ Создать проект</button><div id="nav"></div></aside>
+<dialog id="login"><form autocomplete="off"><div class="line"><h2 id="caption"></h2><button type="button" id="cancel">×</button></div>
+<input id="projectName" maxlength="50" placeholder="Название проекта" aria-label="Название проекта">
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6,16}" maxlength="16" required placeholder="PIN-код · от 6 до 16 цифр" autocomplete="new-password">
+<input id="repeat" type="password" inputmode="numeric" maxlength="16" placeholder="Повтори PIN-код" autocomplete="new-password">
+<small id="note"></small><output id="error"></output><button class="primary" id="submit"></button></form></dialog>
+<dialog id="options"></dialog>
+<footer hidden><button id="stop" title="Остановить">■</button><b id="now"></b><progress max="1" value="0"></progress><small id="timer"></small><input type="range" min="0" max="100" value="60" id="volume" aria-label="Громкость"></footer>
+<div id="toast" role="status" hidden></div></body></html>

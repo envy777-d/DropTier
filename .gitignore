@@ -1,0 +1,6 @@
+.build/
+*.exe
+testdata/
+check.log
+board.png
+home.png
